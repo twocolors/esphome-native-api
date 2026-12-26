@@ -222,6 +222,28 @@ declare module "@2colors/esphome-native-api" {
         mode: TextMode;
     };
 
+    export type ListEntitiesDateResponse = ListEntitiesEntityResponse;
+
+    export type ListEntitiesTimeResponse = ListEntitiesEntityResponse;
+
+    export type ListEntitiesDateTimeResponse = ListEntitiesEntityResponse;
+
+    export type ListEntitiesValveResponse = ListEntitiesEntityResponse & {
+        deviceClass: string;
+        assumedState: boolean;
+        supportsPosition: boolean;
+        supportsStop: boolean;
+    };
+
+    export type ListEntitiesEventResponse = ListEntitiesEntityResponse & {
+        deviceClass: string;
+        eventTypesList: string[];
+    };
+
+    export type ListEntitiesUpdateResponse = ListEntitiesEntityResponse & {
+        deviceClass: string;
+    };
+
     export enum ServiceArgType {
         Bool = 0,
         Int = 1,
@@ -276,6 +298,12 @@ declare module "@2colors/esphome-native-api" {
         | "Button"
         | "MediaPlayer"
         | "Text"
+        | "Date"
+        | "Time"
+        | "DateTime"
+        | "Valve"
+        | "Event"
+        | "Update"
         | "Services";
 
     type Entities =
@@ -294,6 +322,12 @@ declare module "@2colors/esphome-native-api" {
         | ListEntitiesButtonResponse
         | ListEntitiesMediaPlayerResponse
         | ListEntitiesTextResponse
+        | ListEntitiesDateResponse
+        | ListEntitiesTimeResponse
+        | ListEntitiesDateTimeResponse
+        | ListEntitiesValveResponse
+        | ListEntitiesEventResponse
+        | ListEntitiesUpdateResponse
         | ListEntitiesServicesResponse;
 
     export type EntityList = {
@@ -490,6 +524,36 @@ declare module "@2colors/esphome-native-api" {
     export type TextCommandData = CommandData & {
         state: string;
     };
+    export type DateCommandData = CommandData & {
+        year: number;
+        month: number;
+        day: number;
+        deviceId?: number;
+    };
+    export type TimeCommandData = CommandData & {
+        hour: number;
+        minute: number;
+        second?: number;
+        deviceId?: number;
+    };
+    export type DateTimeCommandData = CommandData & {
+        epochSeconds: number;
+        deviceId?: number;
+    };
+    export type ValveCommandData = CommandData & {
+        position?: number;
+        stop?: boolean;
+        deviceId?: number;
+    };
+    export enum UpdateCommand {
+        None = 0,
+        Update = 1,
+        Check = 2,
+    }
+    export type UpdateCommandData = CommandData & {
+        command: UpdateCommand;
+        deviceId?: number;
+    };
 
     export type ConnectionConfig = {
         host: string;
@@ -571,6 +635,11 @@ declare module "@2colors/esphome-native-api" {
         switchCommandService(data: SwitchCommandData): void;
         mediaPlayerCommandService(data: MediaPlayerCommandData): void;
         textCommandService(data: TextCommandData): void;
+        dateCommandService(data: DateCommandData): void;
+        timeCommandService(data: TimeCommandData): void;
+        dateTimeCommandService(data: DateTimeCommandData): void;
+        valveCommandService(data: ValveCommandData): void;
+        updateCommandService(data: UpdateCommandData): void;
         executeServiceService(data: ExecuteServiceCommandData): void;
 
         subscribeBluetoothAdvertisementService(): void;
@@ -802,6 +871,60 @@ declare module "@2colors/esphome-native-api" {
         off(
             event: "message.ListEntitiesTextResponse",
             listener: (message: ListEntitiesTextResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesDateResponse",
+            listener: (message: ListEntitiesDateResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesDateResponse",
+            listener: (message: ListEntitiesDateResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesTimeResponse",
+            listener: (message: ListEntitiesTimeResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesTimeResponse",
+            listener: (message: ListEntitiesTimeResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesDateTimeResponse",
+            listener: (message: ListEntitiesDateTimeResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesDateTimeResponse",
+            listener: (message: ListEntitiesDateTimeResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesValveResponse",
+            listener: (message: ListEntitiesValveResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesValveResponse",
+            listener: (message: ListEntitiesValveResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesEventResponse",
+            listener: (message: ListEntitiesEventResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesEventResponse",
+            listener: (message: ListEntitiesEventResponse) => void
+        ): this;
+
+        on(
+            event: "message.ListEntitiesUpdateResponse",
+            listener: (message: ListEntitiesUpdateResponse) => void
+        ): this;
+        off(
+            event: "message.ListEntitiesUpdateResponse",
+            listener: (message: ListEntitiesUpdateResponse) => void
         ): this;
 
         on(

@@ -328,6 +328,35 @@ Only base functionality
 - `static commandService(connection, { key, state })` - sends command to text entity.
     - `key` - REQUIRED. key/id of entity
     - `state` - REQUIRED. string. See `minLength`, `maxLength` attrs in config
+#### Date
+- `static commandService(connection, { key, year, month, day, deviceId })` - sends command to date entity.
+    - `key` - REQUIRED. key/id of entity
+    - `year`, `month`, `day` - REQUIRED. integer
+    - `deviceId` - optional. integer. id of the sub-device the entity belongs to
+#### Time
+- `static commandService(connection, { key, hour, minute, second, deviceId })` - sends command to time entity.
+    - `key` - REQUIRED. key/id of entity
+    - `hour`, `minute` - REQUIRED. integer
+    - `second` - optional. integer. Default - `0`
+    - `deviceId` - optional. integer. id of the sub-device the entity belongs to
+#### DateTime
+- `static commandService(connection, { key, epochSeconds, deviceId })` - sends command to datetime entity.
+    - `key` - REQUIRED. key/id of entity
+    - `epochSeconds` - REQUIRED. integer. unix timestamp in seconds
+    - `deviceId` - optional. integer. id of the sub-device the entity belongs to
+#### Valve
+- `static commandService(connection, { key, position, stop, deviceId })` - sends command to valve entity.
+    - `key` - REQUIRED. key/id of entity
+    - `position` - optional. float. 0.0 (closed) - 1.0 (open). See `supportsPosition` attr in config
+    - `stop` - optional. boolean. See `supportsStop` attr in config
+    - `deviceId` - optional. integer. id of the sub-device the entity belongs to
+#### Event
+Only base functionality. `state` is emitted for every event, the state has the attr `eventType`
+#### Update
+- `static commandService(connection, { key, command, deviceId })` - sends command to update entity.
+    - `key` - REQUIRED. key/id of entity
+    - `command` - REQUIRED. 1 - UPDATE (installs the new firmware), 2 - CHECK
+    - `deviceId` - optional. integer. id of the sub-device the entity belongs to
 
 
 ### User-defined Services
@@ -467,6 +496,11 @@ const connection = new Connection({
     - `lockCommandService(data)`
     - `numberCommandService(data)`
     - `textCommandService(data)`
+    - `dateCommandService(data)`
+    - `timeCommandService(data)`
+    - `dateTimeCommandService(data)`
+    - `valveCommandService(data)`
+    - `updateCommandService(data)`
     - `selectCommandService(data)`
     - `sirenCommandService(data)`
     - `switchCommandService(data)`
